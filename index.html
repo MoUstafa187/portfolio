@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moustafa Ahmed | Front-End Developer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#050505',
+            champagne: '#c9952e',
+            porcelain: '#efeee8',
+          },
+          fontFamily: {
+            sans: ['"JetBrains Mono"', 'monospace'],
+            serif: ['"Playfair Display"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="antialiased selection:bg-champagne/30 min-h-screen flex flex-col items-center">
+
+  <!-- Floating Dock (Desktop Only) -->
+  <aside
+    class="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-6 glass-panel py-6 px-4 rounded-[2rem] mix-blend-luminosity hover:mix-blend-normal transition-all duration-700 anti-gravity-item"
+    data-speed="0.2">
+    <a href="https://github.com/MoUstafa187" target="_blank" rel="noopener noreferrer"
+      class="magnetic-btn text-porcelain/60 transition-colors p-2 flex items-center justify-center cursor-pointer">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path fill-rule="evenodd"
+          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+          clip-rule="evenodd" />
+      </svg>
+    </a>
+    <a href="https://www.linkedin.com/in/mostafa-ahmed-b12280192/" target="_blank" rel="noopener noreferrer"
+      class="magnetic-btn text-porcelain/60 transition-colors p-2 flex items-center justify-center cursor-pointer">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path fill-rule="evenodd"
+          d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z"
+          clip-rule="evenodd" style="display:none;" />
+        <path
+          d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      </svg>
+    </a>
+  </aside>
+
+  <!-- Top Navigation -->
+  <nav
+    class="w-full max-w-[1400px] px-6 md:px-12 lg:px-24 py-8 flex justify-between items-center z-30 opacity-0 nav-fade">
+    <div class="font-serif text-2xl font-bold tracking-tighter text-porcelain select-none">
+      M<span class="text-champagne">.</span>A
+    </div>
+    <button id="contactBtn"
+      class="px-6 py-2.5 rounded-full border border-champagne/30 text-champagne font-mono text-xs tracking-widest uppercase hover:bg-champagne/10 transition-colors duration-300">
+      Contact Me
+    </button>
+  </nav>
+
+  <!-- Main ContentWrapper -->
+  <main class="w-full max-w-[1400px] px-6 md:px-12 lg:px-24 pb-20">
+
+    <!-- Hero Section -->
+    <section
+      class="min-h-[85vh] lg:min-h-[80vh] flex flex-col-reverse lg:flex-row items-center justify-center lg:justify-between gap-12 lg:gap-8 pt-4 pb-20 relative lg:text-left text-center">
+
+      <!-- Left: Text content -->
+      <div class="w-full lg:w-1/2 flex flex-col gap-6 lg:gap-8 z-10">
+        <div class="overflow-hidden">
+          <p
+            class="font-mono text-champagne text-xs md:text-sm tracking-[0.2em] uppercase hero-stagger translate-y-full opacity-0">
+            Mostafa Ahmed</p>
+        </div>
+
+        <h1 class="font-serif text-5xl md:text-6xl lg:text-[5rem] font-medium leading-[1.1] tracking-tight">
+          <div class="overflow-hidden"><span
+              class="block hero-stagger translate-y-full opacity-0 text-white/50 italic font-light">Front-End
+              Developer</span></div>
+          <div class="overflow-hidden"><span class="block hero-stagger translate-y-full opacity-0">React &
+              Next.js</span></div>
+          <div class="overflow-hidden"><span class="block hero-stagger translate-y-full opacity-0">Specialist.</span>
+          </div>
+        </h1>
+
+        <div class="overflow-hidden max-w-[500px] mx-auto lg:mx-0">
+          <p
+            class="font-sans text-porcelain/70 text-sm md:text-base leading-relaxed font-light hero-stagger translate-y-full opacity-0">
+            I'm a passionate Front-End Developer dedicated to crafting seamless, highly interactive web experiences.
+            Let's make it happen.
+          </p>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mt-4 hero-stagger opacity-0 translate-y-8">
+          <a href="#projects"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-champagne text-midnight font-mono text-xs tracking-widest font-bold hover:bg-champagne/90 transition-colors text-center relative overflow-hidden group">
+            <span class="relative z-10">VIEW MY WORK</span>
+          </a>
+          <a href="src/cv.pdf" target="_blank" rel="noopener noreferrer"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-white/20 text-porcelain font-mono text-xs tracking-widest font-bold hover:bg-white/5 transition-colors text-center">
+            DOWNLOAD CV
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Image with Pulsing Gold Border -->
+      <div
+        class="w-full lg:w-1/2 flex justify-center items-center z-10 anti-gravity-item hero-stagger opacity-0 scale-95"
+        data-speed="0.8">
+        <div
+          class="relative w-[260px] h-[260px] md:w-[360px] md:h-[360px] rounded-full flex items-center justify-center p-2">
+
+          <!-- Pulsing Border Elements wrapper (spins) -->
+          <div class="absolute inset-0 gold-pulse-border z-0"></div>
+
+          <!-- Clipping container to keep inner circle perfectly masked inside the spin -->
+          <div class="absolute inset-2 bg-midnight z-10 rounded-full border-2 border-midnight overflow-hidden">
+            <img src="src/moustafa.jpg" alt="Moustafa Ahmed"
+              class="w-full h-full object-cover mix-blend-screen opacity-90 grayscale-[20%] transition-all duration-700 hover:grayscale-0 hover:scale-105" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-champagne/20 to-transparent my-12"></div>
+
+    <!-- Skills Section -->
+    <section class="py-20 relative z-20" id="skills">
+      <h2
+        class="font-serif text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight mb-12 text-center section-reveal opacity-0 translate-y-8">
+        <span class="text-champagne italic font-light">Technical</span> Arsenal</h2>
+
+      <div class="flex flex-wrap justify-center gap-4 md:gap-6 max-w-4xl mx-auto">
+        <!-- 10 Skills -->
+        <!-- HTML, CSS, JS, React, Next.js, Redux Toolkit, Tailwind, Git, API Integration, AI-Assisted Development -->
+        <script>
+          const skills = ["HTML5", "CSS3", "JavaScript", "React", "Next.js", "Redux Toolkit", "Tailwind CSS", "Git", "API Integration", "AI-Assisted Dev"];
+          skills.forEach((skill, i) => {
+            const delay = i * 0.05;
+            document.write(`
+                            <div class="glass-panel px-6 py-4 rounded-xl flex items-center justify-center hover-glow transition-all duration-500 anti-gravity-item skill-pill opacity-0 translate-y-6" style="transition-delay: ${delay}s" data-speed="${0.3 + (i % 3) * 0.2}">
+                                <span class="font-mono text-xs md:text-sm tracking-wider text-porcelain/90 font-bold">${skill}</span>
+                            </div>
+                        `);
+          });
+        </script>
+      </div>
+    </section>
+
+    <!-- Projects Bento Grid Section -->
+    <section class="py-24 md:py-32 relative z-20" id="projects">
+      <div class="mb-16 text-center lg:text-left">
+        <h2
+          class="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight section-reveal opacity-0 translate-y-8">
+          Featured <span class="text-champagne italic font-light">Creations</span></h2>
+        <p
+          class="font-mono text-sm tracking-widest text-porcelain/40 uppercase mt-4 section-reveal opacity-0 translate-y-8">
+          Selected Works</p>
+      </div>
+
+      <!-- Bento Grid: 1 col mobile, 2 cols tablet, mixed grid desktop -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[320px] md:auto-rows-[380px]">
+
+        <!-- Project 1: Smart Todo List (Normal size square) -->
+        <a href="https://todolist-moustafa.netlify.app/" target="_blank" rel="noopener noreferrer"
+          class="project-card glass-panel rounded-3xl col-span-1 border border-white/5 hover-glow group relative flex flex-col anti-gravity-item opacity-0 translate-y-12"
+          data-speed="0.4">
+          <div class="h-[60%] w-full bg-[#111] rounded-t-3xl border-b border-white/5 relative img-container">
+            <!-- Abstract placeholder design instead of image asset dependency -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-[#050505] to-[#1a1a1a] opacity-80 z-0"></div>
+            <div
+              class="absolute inset-0 flex items-center justify-center z-10 text-champagne/20 group-hover:text-champagne/40 transition-colors">
+              <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4">
+                </path>
+              </svg>
+            </div>
+          </div>
+          <div class="p-6 md:p-8 flex-1 flex flex-col justify-end">
+            <h3 class="font-serif text-2xl font-medium text-porcelain mb-1">Smart Todo List</h3>
+            <p class="font-mono text-[10px] tracking-widest text-champagne/70 uppercase">Interactive Task Flow</p>
+          </div>
+        </a>
+
+        <!-- Project 2: Flancker Store (Spans 2 cols on Desktop) -->
+        <a href="https://flancker.netlify.app/products" target="_blank" rel="noopener noreferrer"
+          class="project-card glass-panel rounded-3xl col-span-1 md:col-span-2 lg:col-span-2 border border-white/5 hover-glow group relative flex flex-col anti-gravity-item opacity-0 translate-y-12"
+          data-speed="0.5">
+          <div
+            class="h-[60%] w-full bg-[#111] rounded-t-3xl border-b border-white/5 relative img-container overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#050505] to-[#151515] opacity-90 z-0"></div>
+            <div
+              class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-[10%] w-[60%] h-[80%] rounded-xl border border-white/10 bg-[#0a0a0a] shadow-2xl rotate-2 group-hover:rotate-0 transition-transform duration-700 z-10 flex flex-col gap-2 p-4">
+              <!-- Mock UI inside the store card -->
+              <div class="w-full h-4 bg-white/5 rounded-full mb-2"></div>
+              <div class="flex gap-2">
+                <div class="w-1/3 h-20 bg-white/5 rounded-md"></div>
+                <div class="w-1/3 h-20 bg-white/5 rounded-md"></div>
+                <div class="w-1/3 h-20 bg-white/5 rounded-md"></div>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 md:p-8 flex-1 flex flex-col justify-end">
+            <h3 class="font-serif text-2xl md:text-3xl font-medium text-porcelain mb-1">Flancker Store</h3>
+            <p class="font-mono text-[10px] tracking-widest text-champagne/70 uppercase">E-Commerce Architecture</p>
+          </div>
+        </a>
+
+        <!-- Project 3: Beyond Logic (Spans 2 cols on Desktop & Tablet) -->
+        <a href="https://beyond-logic-store.netlify.app/" target="_blank" rel="noopener noreferrer"
+          class="project-card glass-panel rounded-3xl col-span-1 md:col-span-2 border border-white/5 hover-glow group relative flex flex-col anti-gravity-item opacity-0 translate-y-12"
+          data-speed="0.6">
+          <div class="absolute inset-0 bg-champagne/5 rounded-3xl z-[-1]"></div>
+          <div
+            class="h-[60%] w-full bg-[#111] rounded-t-3xl border-b border-white/5 relative img-container overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#0c0c0c] to-[#000] z-0"></div>
+            <!-- Centered 3D effect mock -->
+            <div
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-2xl border border-champagne/20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-champagne/10 to-transparent group-hover:scale-[1.03] transition-transform duration-700 z-10 flex items-center justify-center">
+              <span class="font-serif italic text-white/30 text-3xl">Beyond Logic</span>
+            </div>
+          </div>
+          <div class="p-6 md:p-8 flex-1 flex flex-col justify-center">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-2xl md:text-3xl font-medium text-porcelain">Beyond Logic Store</h3>
+              <span class="font-mono text-[9px] px-2 py-1 rounded bg-white/10 text-porcelain">FLAGSHIP</span>
+            </div>
+            <p class="font-mono text-[10px] md:text-sm tracking-widest text-champagne/70 uppercase">Immersive 3D
+              Experience</p>
+            <p class="text-xs text-porcelain/40 mt-3 hidden md:block">*For the full crazy experience, open on desktop.
+            </p>
+          </div>
+        </a>
+
+        <!-- Project 4: DevFinder (Normal size square) -->
+        <a href="https://devfinder-moustafa.netlify.app/" target="_blank" rel="noopener noreferrer"
+          class="project-card glass-panel rounded-3xl col-span-1 border border-white/5 hover-glow group relative flex flex-col anti-gravity-item opacity-0 translate-y-12"
+          data-speed="0.3">
+          <div class="h-[60%] w-full bg-[#111] rounded-t-3xl border-b border-white/5 relative img-container">
+            <div class="absolute inset-0 bg-gradient-to-tl from-[#050505] to-[#121212] z-0"></div>
+            <div
+              class="absolute left-6 bottom-6 w-16 h-16 rounded-full bg-champagne/10 border border-champagne/30 flex items-center justify-center text-champagne/50 group-hover:text-champagne/80 group-hover:scale-110 transition-all duration-500 z-10">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="p-6 md:p-8 flex-1 flex flex-col justify-end">
+            <h3 class="font-serif text-2xl font-medium text-porcelain mb-1">DevFinder</h3>
+            <p class="font-mono text-[10px] tracking-widest text-champagne/70 uppercase">API Search Interface</p>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 md:py-24 border-t border-white/5 mt-10 relative overflow-hidden flex flex-col items-center">
+
+      <h2 class="font-serif text-4xl md:text-6xl font-medium tracking-tight mb-8">Let's <span
+          class="italic text-champagne font-light">Collaborate.</span></h2>
+
+      <p class="font-mono text-sm text-porcelain/60 mb-10 text-center max-w-md">mostafaahmad543@gmail.com</p>
+
+      <!-- Mobile Socials (Visible only on lg and down) -->
+      <div class="flex gap-6 lg:hidden mb-12">
+        <a href="https://github.com/MoUstafa187" target="_blank"
+          class="px-5 py-2 glass-panel rounded-full text-xs font-mono tracking-widest text-porcelain hover:text-champagne">GITHUB</a>
+        <a href="https://www.linkedin.com/in/mostafa-ahmed-b12280192/" target="_blank"
+          class="px-5 py-2 glass-panel rounded-full text-xs font-mono tracking-widest text-porcelain hover:text-champagne">LINKEDIN</a>
+      </div>
+
+      <p class="text-xs font-mono tracking-widest text-porcelain/30 uppercase">© 2026 Moustafa Ahmed.</p>
+    </footer>
+  </main>
+
+  <!-- Modal for EmailJS Form -->
+  <div id="contactModal" class="fixed inset-0 z-[100] hidden items-center justify-center px-4">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-[#050505]/80 modal-overlay" id="modalBackdrop"></div>
+
+    <!-- Modal Content -->
+    <div
+      class="glass-panel p-8 md:p-12 rounded-[2rem] w-full max-w-lg relative z-10 transform scale-95 opacity-0 transition-all duration-300"
+      id="modalContent">
+
+      <button id="closeModal" class="absolute top-6 right-6 text-porcelain/50 hover:text-white transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <h3 class="font-serif text-3xl font-medium mb-2 text-porcelain">Get in Touch</h3>
+      <p class="font-mono text-xs text-porcelain/50 mb-8 uppercase tracking-widest">Send a direct transmission</p>
+
+      <form id="contact-form" class="flex flex-col gap-5">
+  <div class="flex flex-col gap-1">
+    <label class="font-mono text-[10px] tracking-widest text-porcelain/70 uppercase pl-2">Name</label>
+    <input type="text" name="name" required
+      class="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-3 text-porcelain focus:outline-none focus:border-champagne/50 transition-colors placeholder:text-porcelain/20"
+      placeholder="John Doe">
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label class="font-mono text-[10px] tracking-widest text-porcelain/70 uppercase pl-2">Email</label>
+    <input type="email" name="email" required
+      class="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-3 text-porcelain focus:outline-none focus:border-champagne/50 transition-colors placeholder:text-porcelain/20"
+      placeholder="john@example.com">
+  </div>
+
+  <input type="hidden" name="title" value="Portfolio Inquiry">
+
+  <div class="flex flex-col gap-1">
+    <label class="font-mono text-[10px] tracking-widest text-porcelain/70 uppercase pl-2">Message</label>
+    <textarea name="message" required rows="4"
+      class="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-3 text-porcelain focus:outline-none focus:border-champagne/50 transition-colors resize-none placeholder:text-porcelain/20"
+      placeholder="Let's build something crazy..."></textarea>
+  </div>
+
+  <button type="submit" id="submitBtn"
+    class="mt-4 w-full bg-champagne text-midnight font-mono text-sm tracking-widest font-bold py-4 rounded-xl hover:bg-champagne/90 transition-colors flex items-center justify-center gap-3">
+    <!-- WhatsApp Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#25D366">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+    <span>SEND TO WHATSAPP</span>
+  </button>
+</form>
+    </div>
+  </div>
+
+  <!-- Success Toast Notification -->
+  <div id="toast"
+    class="fixed bottom-6 right-6 lg:bottom-10 lg:right-10 bg-[#111] border border-champagne/30 text-champagne px-6 py-4 rounded-xl shadow-2xl z-[110] flex items-center gap-4 font-mono text-xs tracking-widest uppercase toast-enter"
+    style="display: none;">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+    </svg>
+    <span>Transmission Sent!</span>
+  </div>
+
+  <!-- Animation & Logic Scripts -->
+  <script src="script.js" defer></script>
+</body>
+
+</html>
